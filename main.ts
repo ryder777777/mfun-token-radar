@@ -24,6 +24,7 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 /** The scorer's own caps (reference/gate.json): the text cap shapes the bytes, the rest refuse. */
 const TEXT_MAX_BYTES = 65_536;
 const SCREENSHOT_CAPS = { max: 4, max_bytes: 524_288 };
+const DASHBOARD_CAPS = { max_files: 400, max_bytes: 4_194_304 };
 const IMAGE_NAME = /^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$/;
 
 /** --name <value> out of the arguments, or the fallback. */
@@ -82,10 +83,27 @@ for (const name of shots) {
   }
 }
 
+// Fail fast on the dashboard the gate's first row checks: index.html plus at least one .css and one
+// .js, within the scorer's file and byte caps — before the dossier is written from the same directory.
+const dashDir = join(out, 'dashboard');
+const dashNames = existsSync(dashDir) ? readdirSync(dashDir).filter((n) => !n.startsWith('.')) : [];
+const dashBytes = dashNames.reduce((sum, n) => sum + statSync(join(dashDir, n)).size, 0);
+const dashIssue =
+  !dashNames.includes('index.html') ? 'dashboard/ has no index.html'
+  : !dashNames.some((n) => n.endsWith('.css')) ? 'dashboard/ has no .css file'
+  : !dashNames.some((n) => n.endsWith('.js')) ? 'dashboard/ has no .js file'
+  : dashNames.length > DASHBOARD_CAPS.max_files ? `dashboard/ holds ${dashNames.length} files, over the gate's 400`
+  : dashBytes > DASHBOARD_CAPS.max_bytes ? `dashboard/ is ${dashBytes} bytes, over the gate's 4 MiB`
+  : null;
+if (dashIssue !== null) {
+  process.stderr.write(`token radar: ${dashIssue}\n`);
+  process.exit(1);
+}
+
 // The dossier is written last: the scorer rebuilds it from this /output and compares bytes.
-writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAPS, dashboard: { max_files: 400, max_bytes: 4_194_304 } }));
+writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAPS, dashboard: DASHBOARD_CAPS }));
 
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside)\n` +
-    `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')} (3 files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
+    `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')} (${dashNames.length} files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );

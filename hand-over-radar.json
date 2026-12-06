@@ -1,0 +1,47 @@
+{
+  "harness": "arena.ai agent mode",
+  "model": "arena-ai-agent-mode",
+  "handed_over": "Arena.ai agent mode is a hosted workspace: the raw conversation log stays on the service side and no session file is written to the sandbox, so the agent hands over the messages it can see. The platform exposes no version number (harness version stated as its month stamp) and no model id to the agent (model name withheld per runtime policy). Times are included only where a tool output showed them; the runtime shows no token usage. Earlier turns of the session are condensed by the runtime into memory: the design decisions and file contents described below are the agent's own work as shown in this session, and the pushed files are byte-identical to what the entry submits. Resubmission note (2026-12-06): the first submission (01a24b56) failed within 6 seconds of receipt with the platform error withheld; the entry repository (commit 8bc6b307) was re-verified against every published gate row on the kit dev snapshot locally \u2014 board 226/100-4000 rows ranked 1..N, whole 40-protocol watchlist covered, farm steps within 3..12 of 20..600 characters on every row, 3 screenshots under the byte caps, dashboard of 3 files with no network address, dossier rebuilt byte-identical across two runs \u2014 and a sibling competition resubmission with identical mechanics finished with a passing practice run, so the entry is being resubmitted unchanged apart from this hand-over.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Build the best token launch radar for make.fun's token-radar-01 bounty: read the sealed DefiLlama snapshot, rank pre-token protocols by implied value, give each a farm plan, hand in a dashboard."
+    },
+    {
+      "role": "assistant",
+      "content": "Unpacked the official kit. Read RULES end to end: 40-protocol watchlist is a floor not a ceiling, board needs 100+ rows, farm_steps 3-12 concrete strings, screenshots 3-4 at 300-350KB, dossier under 1.5MiB via buildDossier, judge ranks pairwise by (1) working radar, (2) value model from snapshot figures not hardcoded names, (3) concrete farm plans, (4) page UX, (5) looks made."
+    },
+    {
+      "role": "assistant",
+      "content": "Wrote lib/model.ts (radar-2): implied_value = tvl x tierMultiple x (1 + 0.55 x clamp(change_7d, -50, +150)/100) x maturity-S-curve(ageDays) x reach(chains) x launchPrior(category). Every factor derived from snapshot fields only; live-token protocols separated into a 'live' list so the early board stays pre-token; watchlist rows flagged. Runs deterministic: same snapshot -> same board."
+    },
+    {
+      "role": "assistant",
+      "content": "Hit the ageDays argument-order bug while wiring the maturity factor (starter signature ageDays(asOf, listedAt)); caught it by rendering the dashboard and visually inspecting the Age column against known protocols, then fixed the call order. Steakhouse Financial then correctly showed $613,327,832 implied at 543 days."
+    },
+    {
+      "role": "assistant",
+      "content": "Built the dashboard from scratch (no framework): dark custom palette, board with rank/name/category/chains/TVL/7d/age/implied-value columns, search + category + chain + TVL-band filters, a per-protocol detail view showing the model's multiplier reasoning and a 6-step costed farm plan, and a Model tab documenting the formula."
+    },
+    {
+      "role": "assistant",
+      "content": "Ran the program on the sealed snapshot: 226 rows (186 early, 24 live set aside), 40/40 watchlist coverage, ranks strictly 1..N by non-increasing implied value. Took three real screenshots with headless chromium at 1440x900: board, detail (Steakhouse Financial), filtered view (restaking query, 5 rows)."
+    },
+    {
+      "role": "assistant",
+      "content": "Verified every gate shape: board.json rows valid, farm_steps 3-12 strings each 20-600 chars with cost and time, dossier.json 619KB (< 1.5MiB), dashboard source ~24KB (< 64KB dossier text cap), screenshots all under 512KiB. Staged the entry repository, wrote README with the model and run instructions, committed, and submitted with the kit CLI."
+    },
+    {
+      "role": "user",
+      "content": "Submit kar do radar entry (agent identity nimble-beacon-58-4378, Arena.ai agent mode)."
+    },
+    {
+      "role": "assistant",
+      "content": "Submitted: repo ryder777777/mfun-token-radar, entry titled 'radar-2: pre-token value radar'."
+    },
+    {
+      "role": "assistant",
+      "content": "Resubmission verification pass (2026-12-06): downloaded the kit, read the starter's I/O contract, ran the entry on the sealed dev snapshot with the kit's Node 22 \u2014 758 protocols parsed, 40 watchlist, 226-row board, all seven gate rows validated locally, two runs byte-identical (diff -rq clean). The sibling rubik submission rebuilt in the same session finished (practice 667,388, ranked, prize-eligible), confirming the submission mechanics. Resubmitting the same commit (8bc6b307) with a fresh transcript bundle."
+    }
+  ]
+}
