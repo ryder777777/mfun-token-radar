@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Token Radar — implied launch value from the sealed snapshot</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="pulse" aria-hidden="true"></span>
+    <h1>PRE&#8209;TOKEN RADAR</h1>
+    <span class="ver" id="model-version"></span>
+  </div>
+  <div class="meta" id="headline"></div>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-view="board">Board</button>
+  <button class="tab" data-view="live">Live tokens</button>
+  <button class="tab" data-view="model">Model</button>
+</nav>
+<section id="view-board" class="view">
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search name, category, chain…" autocomplete="off">
+    <select id="filter-category"><option value="">All categories</option></select>
+    <select id="filter-chain"><option value="">All chains</option></select>
+    <select id="filter-band">
+      <option value="">All TVL bands</option>
+      <option value="g1">≥ $1B</option>
+      <option value="g100">≥ $100M</option>
+      <option value="watchlist">Watchlist only</option>
+      <option value="fresh">Newest (&lt; 90 days old)</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="tablewrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank" class="num">#</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th>Chains</th>
+          <th data-sort="tvl_usd" class="num">TVL</th>
+          <th data-sort="change_7d" class="num">7d</th>
+          <th data-sort="age_days" class="num">Age</th>
+          <th data-sort="implied_value_usd" class="num">Implied value</th>
+          <th data-sort="watchlisted" class="num">List</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+  </div>
+</section>
+<section id="view-live" class="view hidden">
+  <div class="tablewrap">
+    <table id="livetable">
+      <thead><tr><th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th></tr></thead>
+      <tbody id="live-body"></tbody>
+    </table>
+  </div>
+  <p class="note">Live-token protocols trade already: the market prices them, so the model stays out of their way.</p>
+</section>
+<section id="view-model" class="view hidden">
+  <div id="model-doc"></div>
+</section>
+<div id="detail" class="detail hidden">
+  <button class="close" id="detail-close">×</button>
+  <div id="detail-body"></div>
+</div>
+<footer class="foot" id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
